@@ -22,15 +22,40 @@ Examples using Tweet object & tweets database table.
 
 `t = Tweet.find(3)` 
 
+```
+// Some other functions
+tweets = Tweet.find(3,4,5) // returns array
+Tweet.first
+Tweet.last
+Tweet.all
+Tweet.count
+
+Tweet.where(zombie: "ash").order(:zombie).limit(10)
+
+```
+
 ### Update
 ```
 t = Tweet.find(3)
 t.status = 'new-status'
 t.save
+
+// Updating with a hash
+t = Tweet.find(2)
+t.attributes = {
+  status: "status",
+  zombie: "Jimbo",
+}
+t.save
+
+t = Tweet.find(2)
+t.update({hash})
 ```
 
 ### Delete
 ```
 t = Tweet.find(3)
 t.destroy
+
+t.destroy_all
 ```
