@@ -102,3 +102,36 @@ validates_exclusion_of :age, in: 0..21,
 message: "Sorry you're too young"
 
 ```
+
+Alternate Syntax 
+```
+validates :status,
+  presence: true
+  length: 3
+```
+
+### Relationships
+
+```
+class Zombie < ActiveRecord::Base
+  has_many :tweets // Lowercase & plural important
+end
+
+class Tweet < ActiveRecord::Base
+  belongs_to :zombie // Notice singular, because of relationship
+end
+```
+
+Zombie will now have a tweets property
+Tweet will now have a zombie property
+
+
+#### Create with a relationship
+
+```
+ash = Zombie.find(1)
+
+// Rails takes care of the mapping here
+Tweet.create(status: "some status",
+             zombie: ash)
+```
