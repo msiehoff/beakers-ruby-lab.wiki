@@ -163,5 +163,7 @@ Looping in a view
 <% Tweet.all.each do |tweet| %>
   <td> <%= tweet.status %> </td>
   <td> <%= tweet.zombie.name %> </td>
+  <td> <%= link_to "Edit", edit_tweet_path(tweet) %> </td>
+  <td> <%= link_to "Destroy", tweet, method: :delete %> </td>
 <% end %>
 ```
