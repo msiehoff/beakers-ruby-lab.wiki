@@ -135,3 +135,33 @@ ash = Zombie.find(1)
 Tweet.create(status: "some status",
              zombie: ash)
 ```
+
+### Views
+
+{view}.html.erb
+
+##### Layouts
+Views use this layout by default
+/app/views/layouts/application.html.erb
+
+Replace with content from view
+`<%= yield %>`
+
+##### Views
+
+Including ruby code in the view
+` <% t = Tweet.find(1) %>` 
+
+Printing out result from evaluated script
+`<%= t.zombie.name %>`
+
+Linking to a 'show' page
+`<%= link_to {display_text}, {model_instance}`
+
+Looping in a view
+```
+<% Tweet.all.each do |tweet| %>
+  <td> <%= tweet.status %> </td>
+  <td> <%= tweet.zombie.name %> </td>
+<% end %>
+```
