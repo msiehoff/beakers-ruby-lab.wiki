@@ -57,3 +57,42 @@ class TweetController < ApplicationController
 end
 ```
 In order to receive a json or xml response we can add .{format} to the url (i.e. `/Tweet/1.json`)
+
+#### Typical controller actions
+
+- index (show all tweets)
+- show (show single tweet)
+- new (show form for new tweet)
+- create (post to create new tweet)
+- edit (show form to edit tweet)
+- update (post to edit tweet)
+- destroy (delete)
+
+#### Misc
+
+- session[:value] hash for get/set var's specific to user
+- flash[:value] similar to viewbag (?)
+- redirect_to :path // redirect user to other page
+- redirect_to(:path, notice: 'some message...') // equivalent to setting flash[:notice] & redirect
+
+
+#### Before actions
+
+```
+class TweetController < ApplicationController
+  before_action :get_tweet, only: [:edit, :update, :destroy]
+  before_action :check_auth, only: [:edit, :update, :destroy]
+
+  def get_tweet
+    @tweet = Tweet.find(params[:id])
+  end
+
+  def check_auth
+    # authenticate user
+  end
+
+  def show
+    @tweet = Tweet.find(params[:id])
+  end
+end
+```
