@@ -96,3 +96,24 @@ class TweetController < ApplicationController
   end
 end
 ```
+
+**Create & redirect Challenge**
+
+```
+class ZombiesController < ApplicationController
+  def create
+    @zombie = Zombie.create(zombie_params)
+    redirect_to(zombie_path(@zombie.id))
+  end
+
+  def show
+    @zombie = Zombie.find(zombie_params[:id]) 
+  end 
+  
+  private
+
+  def zombie_params
+    params.require(:zombie).permit(:name, :graveyard)
+  end
+end
+```
