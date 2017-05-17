@@ -36,4 +36,20 @@ The following code allows users to pass in values for any property in a tweet mo
 `Tweet.create(params[:tweet])`
 
 We want to require certain properties to be populated & only permit certain properties to be passed in to create/edit functions with multiple attributes. To do that we can use strong parameters:
+
 `Tweet.create(params[:tweet].require(:status).permit([:status, :location])`
+
+
+#### Specifying formats accepted by a controller
+```
+class TweetController < ApplicationController
+  def show
+    @tweet = Tweet.find(params[:id])
+    respond_to do |format|
+      format.html # shows default view
+      format.json: { render json: @tweet }
+      format.xml: { render xml: @tweet }
+    end
+  end
+end
+```
