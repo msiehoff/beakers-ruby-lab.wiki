@@ -11,14 +11,15 @@ All of these are wired up by Rails (convention over configuration or convention 
 class TweetController < ApplicationController
   // show action
   def show
-    @tweet = Tweet.find(1)
+    @tweet = Tweet.find(params[:id])
   end
 end
 ```
 
-By convention, Rails will show the `show` view in `/{app}/Tweet/show.html.erb` once the action's code has executed.
-
-To render a different view in the controller use `render action: '{view}'`
+- By convention, Rails will show the `show` view in `/{app}/Tweet/show.html.erb` once the action's code has executed.
+- To render a different view in the controller use `render action: '{view}'`
+- Rails generates a `params` hash variable to get parameters from the controller
+- param hashes can be nested
 
 **View**
 
@@ -28,3 +29,11 @@ To render a different view in the controller use `render action: '{view}'`
 
 `@` symbol in Ruby for an instance variable
 Views have access to instance variables defined in the controller.
+
+**Strong Parameters**
+
+The following code allows users to pass in values for any property in a tweet model.
+`Tweet.create(params[:tweet])`
+
+We want to require certain properties to be populated & only permit certain properties to be passed in to create/edit functions with multiple attributes. To do that we can use strong parameters:
+`Tweet.create(params[:tweet].require(:status).permit([:status, :location])`
