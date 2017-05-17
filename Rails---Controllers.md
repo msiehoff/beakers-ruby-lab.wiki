@@ -16,6 +16,10 @@ class TweetController < ApplicationController
 end
 ```
 
+By convention, Rails will show the `show` view in `/{app}/Tweet/show.html.erb` once the action's code has executed.
+
+To render a different view in the controller use `render action: '{view}'`
+
 **View**
 
 ```
