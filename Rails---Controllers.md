@@ -41,6 +41,9 @@ We want to require certain properties to be populated & only permit certain prop
 
 
 #### Specifying formats accepted by a controller
+
+We can specify what we want our controller for each type of request.
+
 ```
 class TweetController < ApplicationController
   def show
@@ -53,3 +56,4 @@ class TweetController < ApplicationController
   end
 end
 ```
+In order to receive a json or xml response we can add .{format} to the url (i.e. `/Tweet/1.json`)
