@@ -15,3 +15,13 @@ lsof -wni tcp:3000
 # to kill that app
 kill -9 {PID}
 ```
+
+**Rails Generate**
+
+`rails generate` gives a list of options
+`rails g` (shortcut)
+
+`rails g scaffold {Name} [field:type field:type]` (types are database types)
+
+generates
+- 
