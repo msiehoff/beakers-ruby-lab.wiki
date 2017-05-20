@@ -92,5 +92,7 @@ other functions that can be added to a migration:
 - `change_column :zombies, :age, :integer, limit: 4`
 - `change_column_default :zombies, :is_admin, default: true`
 
+**Configurations**
 
-
+Gemfile.rb: `bundle install` installs dependencies listed here
+`/config/database.yml`
