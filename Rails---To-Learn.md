@@ -1,0 +1,2 @@
+- Edit relationships on view
+- dropdown box for relationship
