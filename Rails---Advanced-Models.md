@@ -50,3 +50,79 @@ Returning false in any of these will stop execution
 - destroy
 
 __**Useful Example**__ `before_destroy` set deleted flag, then return false for a soft delete.
+
+### Advanced Relationships
+#### Has_one
+```
+class Zombie < ActiveRecord::Base
+  add_index :brains, :zombie_id
+  has_one :brain, dependent: :destroy #cascade delete --> validate: true would validate brain on save
+end
+
+class Brain < ActiveRecord::Base
+  belongs_to :zombie
+end
+```
+
+#### Include option
+By default brain would be included in an `n+1` query (call for each zombie).  To get brains & zombies in one query use `includes`
+
+```
+def index
+  @zombies = Zombie.includes(:brain).all
+```
+
+#### Has_Many :Through
+Objective: A zombie may play multiple roles
+- captain
+- scout
+- soldier
+- brain taster
+
+We have to create many to many relationships manually (can't scaffold them). We'll call the mapping table `Assignments`. To do this let's write a migration script manually, then update our models.
+
+`db/migrate/xxx_create_assignments.rb`
+```
+class CreateAssignments < ...
+  def change
+    create_table :assignments do |t|
+      t.integer :zombie_id
+      t.integer :role_id
+    end
+    add_index :assignments, :zombie_id
+    add_index :assignments, :role_id
+  end
+end
+```
+
+`db/migrate/xxx_create_roles.rb`
+```
+class CreateRoles < ...
+  def change
+    create_table :roles do |t|
+      t.string :title
+    end
+  end
+end
+```
+
+`Models`
+```
+class Zombie < ActiveRecord::Base
+  has_many :assignments
+  has_many :roles, through: :assignments
+end
+
+class Role < ActiveRecord::Base
+  has_many :assignments
+  has_many :zombies, through: :assignments
+end
+
+class Assignment < 
+  belongs_to :zombie
+  belongs_to :role
+end
+```
+
+
+
