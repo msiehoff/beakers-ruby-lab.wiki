@@ -9,10 +9,13 @@
 using present tense describes what the commit does. (as opposed to past tense)
 ex. `added readme` vs `create readme`
 
-`git add docs/` by directory
-`git add *.txt` by file type in current directory
-`git add docs/*.txt` by file type in other directory
-`git add "*.txt"` quote --> by file type in entire project
+- `git add docs/` by directory
+
+- `git add *.txt` by file type in current directory
+
+- `git add docs/*.txt` by file type in other directory
+
+- `git add "*.txt"` quote --> by file type in entire project
 
 `git diff` **__unstaged__** differences since last commit
 `git diff --staged` differences between staged & last commit
