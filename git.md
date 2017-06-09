@@ -22,6 +22,8 @@ ex. `added readme` vs `create readme`
 
 Discard unstaged changes
 `git checkout -- <filename>`
+- `--` ensures we're not checking out a branch on accident
+- `git checkout -- cats.html index.html` discard changes to multiple files
 `git commit -a -m "<commit message>"` add & commit (won't add any files that aren't tracked)
 
 undoing commit
