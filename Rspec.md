@@ -18,7 +18,7 @@ end
 
 ```
 require "zombie"
-describe "Zombie" do
+describe Zombie do
   it "is named Ash"
     zombie = Zombie.new
     zombie.name.should == 'Ash'
