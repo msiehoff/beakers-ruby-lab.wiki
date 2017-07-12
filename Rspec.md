@@ -28,9 +28,12 @@ end
 
 __**In the test above**__
 `modifier` ==> `should`
+
 `matcher` ==> `==`
 
 
 
 **Run Test**
 `rspec <full_file_path>`
+
+Make specification pending: `xit` instead of `it` or add `pending` in the middle of the specification
